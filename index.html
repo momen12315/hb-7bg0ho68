@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عيد ميلاد سعيد 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#f3f1fb; --bg2:#e9e6f7;
+  --pink:#f78fb3; --purple:#a78bfa;
+  --ink:#2b2540; --muted:#6b6585;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:'Cairo',sans-serif;color:var(--ink);min-height:100vh;
+  background:linear-gradient(180deg,var(--bg1),var(--bg2));
+  overflow-x:hidden;
+}
+#hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.heart{position:absolute;bottom:-40px;opacity:.55;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+
+section{position:relative;z-index:1}
+
+/* ---------- Lock screen ---------- */
+#lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{
+  background:#fff;border-radius:34px;padding:34px 26px;width:100%;max-width:380px;text-align:center;
+  box-shadow:0 20px 60px rgba(120,100,200,.18),0 0 0 10px rgba(255,255,255,.5);
+}
+.bear{font-size:76px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.card h1{font-size:28px;font-weight:800;margin:10px 0 6px}
+.card p.sub{color:var(--muted);font-size:15px;margin-bottom:18px}
+.card input{
+  width:100%;padding:16px;border:2px solid transparent;border-radius:18px;background:#f4f3fb;
+  font:inherit;font-size:17px;text-align:center;outline:none;color:var(--ink);
+}
+.card input:focus{border-color:var(--purple);background:#fff}
+.btn{
+  display:block;width:100%;margin-top:14px;padding:16px;border:0;border-radius:18px;cursor:pointer;
+  font:inherit;font-size:18px;font-weight:700;color:#fff;
+  background:linear-gradient(90deg,var(--pink),var(--purple));
+  box-shadow:0 10px 24px rgba(247,143,179,.4);transition:transform .15s;
+}
+.btn:active{transform:scale(.97)}
+.hint{margin-top:14px;font-size:13px;color:var(--muted)}
+.err{color:#e0457b;font-size:14px;min-height:20px;margin-top:10px;font-weight:600}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* ---------- Content ---------- */
+#main{display:none;padding:40px 18px 120px;max-width:520px;margin:0 auto}
+.tag{text-align:center;color:var(--muted);font-size:15px;letter-spacing:1px}
+.name{
+  text-align:center;font-family:'Reem Kufi',sans-serif;font-size:52px;margin:6px 0 34px;
+  background:linear-gradient(90deg,var(--pink),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.tape{position:absolute;top:-14px;left:50%;width:90px;height:28px;transform:translateX(-50%) rotate(-2deg);
+  background:rgba(247,143,179,.55);border-radius:3px}
+.tape.p{background:rgba(167,139,250,.55)}
+.letter{
+  position:relative;background:#fff;border-radius:24px;padding:36px 26px 26px;
+  box-shadow:0 14px 40px rgba(120,100,200,.15);line-height:2.1;font-size:17px;min-height:200px;
+  white-space:pre-wrap;
+}
+.letter .sig{display:block;margin-top:18px;color:#d6457c;font-weight:700;font-size:19px}
+.caret{display:inline-block;width:2px;height:1.1em;background:#d6457c;vertical-align:middle;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.gallery{margin-top:60px;display:flex;flex-direction:column;align-items:center;gap:46px}
+.polaroid{
+  position:relative;background:#fff;padding:12px 12px 18px;border-radius:6px;width:min(88%,340px);
+  box-shadow:0 12px 30px rgba(0,0,0,.14);opacity:0;transform:translateY(40px) rotate(var(--r));
+  transition:all .8s cubic-bezier(.2,.8,.2,1);
+}
+.polaroid.show{opacity:1;transform:translateY(0) rotate(var(--r))}
+.polaroid:nth-child(odd){--r:-2deg}
+.polaroid:nth-child(even){--r:2deg}
+.polaroid img,.polaroid .ph{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#ece8fa}
+.polaroid .ph{display:flex;align-items:center;justify-content:center;font-size:40px}
+.polaroid .tape{width:80px;height:24px;top:-12px;background:rgba(167,139,250,.55)}
+.polaroid:nth-child(even) .tape{background:rgba(247,143,179,.55)}
+.num{position:absolute;top:-14px;right:-8px;z-index:2;min-width:38px;height:38px;border-radius:19px;padding:0 8px;display:flex;align-items:center;justify-content:center;background:#d6457c;color:#fff;font-weight:800;font-size:18px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.caption{margin-top:14px;text-align:center;font-size:16px;line-height:1.9;color:var(--ink);white-space:pre-wrap}
+
+#mute{position:fixed;top:14px;left:14px;z-index:10;width:44px;height:44px;border-radius:50%;border:0;font-size:20px;
+  background:#fff;box-shadow:0 6px 18px rgba(120,100,200,.25);cursor:pointer}
+#mute.off{opacity:.45}
+.count{margin-top:70px;text-align:center}
+.boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.boxes div{background:#fff;border-radius:18px;padding:16px 4px;box-shadow:0 10px 26px rgba(120,100,200,.14)}
+.boxes b{display:block;font-size:30px;font-weight:800;
+  background:linear-gradient(90deg,var(--pink),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.boxes span{font-size:13px;color:var(--muted)}
+.final{text-align:center;margin-top:60px}
+.final h2{font-size:26px;margin-bottom:10px}
+.final .note{color:var(--muted);font-size:16px;line-height:1.9;margin:0 auto 22px;max-width:320px}
+.love{
+  width:84px;height:84px;border-radius:50%;border:0;font-size:36px;cursor:pointer;color:#fff;
+  background:linear-gradient(135deg,var(--pink),var(--purple));box-shadow:0 12px 30px rgba(167,139,250,.5);
+  animation:beat 1.4s infinite;
+}
+@keyframes beat{15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+<audio id="song" src="song.mp3" loop preload="auto"></audio>
+<button id="mute" aria-label="الموسيقى">🎵</button>
+
+<!-- ============ شاشة الباسوورد ============ -->
+<section id="lock">
+  <div class="card" id="lockCard">
+    <div class="bear">🧸</div>
+    <h1>🔒 استنى!</h1>
+    <p class="sub">الجواب ده سر... اكتب الباسوورد</p>
+    <input id="pw" type="text" inputmode="numeric" placeholder="اكتب الباسوورد" autocomplete="off">
+    <button class="btn" id="open">🥺 افتح الجواب</button>
+    <div class="err" id="err"></div>
+    <div class="hint" id="hintText"></div>
+  </div>
+</section>
+
+<!-- ============ المحتوى ============ -->
+<section id="main">
+  <div class="tag">✦ جواب مخصوص ليكي ✦</div>
+  <div class="name" id="herName"></div>
+
+  <div class="letter">
+    <div class="tape"></div>
+    <span id="text"></span><span class="caret"></span>
+    <span class="sig" id="sig"></span>
+  </div>
+
+  <div class="gallery" id="gallery"></div>
+
+  <div class="count">
+    <div class="tag" id="countTitle">🎂 فاضل على عيد ميلادك</div>
+    <div class="boxes" id="boxes">
+      <div><b id="cd">0</b><span>يوم</span></div>
+      <div><b id="ch">0</b><span>ساعة</span></div>
+      <div><b id="cm">0</b><span>دقيقة</span></div>
+      <div><b id="cs">0</b><span>ثانية</span></div>
+    </div>
+  </div>
+
+  <div class="final">
+    <h2 id="finalText"></h2>
+    <p class="note" id="finalNote"></p>
+    <button class="love" id="loveBtn">♡</button>
+  </div>
+</section>
+
+<script>
+/* =====================================================
+   ✏️ عدّل هنا بس
+   ===================================================== */
+const CONFIG = {
+  herName:  "حنونتي",          // اسمها
+  yourName: "مؤمن",            // اسمك (التوقيع)
+
+  // الباسوورد: تاريخ أول مرة اتكلمتوا. الموقع بيتجاهل الشرطات والمسافات والأرقام العربي،
+  // وبيقبل أي سنة بعد اليوم والشهر: 24/12 أو 24/12/2025 أو 2412 كلهم صح.
+  passwords: ["24/12"],
+  hint: "😏 تاريخ أول مرة اتكلمنا",
+
+  // عيد ميلادها (يوم وشهر)
+  birthday: { day: 5, month: 12 },
+
+  letter:
+`كل سنة وإنتي طيبة يا حبيبة قلبي، وعقبال مليون سنة يا رب ونبقى في بيت واحد قريب إن شاء الله ♥️♥️♥️♥️
+
+بعشقك أوي يا حنين، ووالله مقدر أبعد عنك. مفيش حد بيفهمني زيك 🫂
+
+وبحب هزارنا وضحكنا وخناقاتنا، وكل ما تحصل مشكلة بينا بتأكد إننا مستحيل نبعد عن بعض ♥️
+
+إنتي غيّرتي فيا حاجات كتير، ولو لفيت الدنيا مش هلاقي زي حبك وحنيتك وجدعنتك. بجد إنتي تحفة يا حنين، بعشقك أوي ♥️♥️
+
+ويا رب ندخل الكلية سوا، ويا رب أشوفك على طول مبسوطة وشاطرة، وأشوفك في أحسن حتة نفسك توصلي ليها، يا بنتي ومراتي وصحبتي 🫂🫂
+
+بحبك ♥️♥️♥️♥️`,
+
+  // الصور: حطها في نفس الفولدر جنب index.html
+  photos: [
+    { src: "photos/photo04.jpg", caption: `اول صوره نتصورها مع بعض وروان الفقر الي صورتنا😂😂 🥹` },
+    { src: "photos/photo01.jpg", caption: `تاني صوره مع بعض بس بقيت خبره بقا وبعرف اتصور معاكي وصوره دي في قلبي بجد ❤️ 😎` },
+    { src: "photos/photo02.jpg", caption: `شكلك قمر اوي همنا كنت عايز اخطفك بوسه بس الناسسسس بقا اعمل اي 😍😘` },
+    { src: "photos/photo03.jpg", caption: `شياكه واناقه اقسم بالله 🤍✨` },
+    { src: "photos/photo05.jpg", caption: `كنت ناوي علي حضن بس معرفتش بس كنت وحشاني اوي اليوم ده 🫂♥️` },
+    { src: "photos/photo06.jpg", caption: `اليوم ده مشينا فيه كتير بهدلتك معايا صراحه بس كنت مبسوط اوي اليوم ده كفايا انك معايا 😅🚶‍♂️♥️` },
+    { src: "photos/photo07.jpg", caption: `كنت حالق دقني بقا 😂 كنا لسا في البديات وجتلك بعد كورس اسراء وسمرا شفني اليوم ده بس شوفي المسافه بينا 😂😂😂😂` },
+    { src: "photos/photo08.jpg", caption: `اليوم ده كان حر اوي قولت نجيب ايسكريم وجيلك وصحابك البردين كانو قعدين بس اتبسط اوي اليوم ده ومكنتش عايزك تمشي صراحه 🍦☀️🥹` },
+    { src: "photos/photo09.jpg", caption: `بصي الضحكه الي علي وشي تقولك بحبك قد اي بجد 😁♥️` },
+    { src: "photos/photo11.jpg", caption: `اليوم ده بجد بحد تحفههههههه من احلي ايام حياتي وكنت مبسوووط اوي بطقم بجد وكلو كان بشكر فيه وكان ناقصني بس اني اشوفك وشوفتك صبح وبليلللللل بحبكككك 🥰♥️♥️` },
+    { src: "photos/photo13.jpg", caption: `قمه الشياكه والاناقه كنت هلطعك بوسه ولله بس مردتش 😂😘` },
+    { src: "photos/photo14.jpg", caption: `اليوم ده قعتدي تقولي رجلييي بس كنت مبسوط اوي معايا فيديو اسناب ونا بقول الحب وعمايله بعشقك يحنون 😂♥️` },
+    { src: "photos/photo15.jpg", caption: `قشطايه ولله 😎👌` },
+    { src: "photos/photo16.jpg", caption: `كنت ناوي علي حضن برضوا بس منفعش بقا 😂😂 🫂` },
+    { src: "photos/photo17.jpg", caption: `بعشقك بجد 🤍🤓` },
+    { src: "photos/photo18.jpg", caption: `كنا زعلانين من بعض يوميها م هنسي خالص بجد لما سيبتي مامتك وطلعتيلي اليوم ده بجد من احلي ايام حياتي اتبسط ولعبت معاكي واتصلحنا بجد بعشقك 🥹♥️♥️` },
+    { src: "photos/photo19.jpg", caption: `بعشقكك ولله ♥️🫂` },
+    { src: "photos/photo20.jpg", caption: `اول يوم معهد كنت شياكه اوي خوفت عليكي تتحسدي ولله كنتي وحشاني اوي اوي اوي ساعتها بحبك ولله 🧿🥹♥️` },
+    { src: "photos/photo21.jpg", caption: `صوره دي في قلبي ولله وم هنسا لما قطعتي سجاير ورمتيها بجد بعشقك وبحبك ♥️🥹` },
+    { src: "photos/photo22.jpg", caption: `باتمان وكدا بقا 🦇😂` },
+    { src: "photos/photo23.jpg", caption: `يخريبت حلاوه النيلز بتاعتك ولله صوره تتحط في قلبي  بجد يوم ده كنت مبسوط فيه اوي ولله 💅😍♥️` }
+  ],
+
+  showNumbers: false,           // يظهر رقم كل صورة (للمراجعة بس). خليه false قبل ما تبعت الموقع
+
+  finalText: "كل سنة وإنتي حبيبتي 💜",
+  finalNote: "ربنا يخليكي ليا وميحرمنيش منك ابدا ياحنونننن 🫂♥️"
+};
+/* ===================================================== */
+
+const $ = id => document.getElementById(id);
+
+// تحويل الأرقام العربي وإزالة أي رموز
+const norm = s => s
+  .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+  .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+  .replace(/[^0-9a-zA-Z؀-ۿ]/g, "").toLowerCase();
+const okList = CONFIG.passwords.map(norm);
+// بيقبل الباسوورد حتى لو اتكتب بعده سنة
+const isOk = v => okList.some(ok => norm(v).startsWith(ok));
+
+// العدّاد
+function tickCount(){
+  const now = new Date(), b = CONFIG.birthday;
+  let t = new Date(now.getFullYear(), b.month-1, b.day);
+  if(now.toDateString() === t.toDateString()){
+    $("countTitle").textContent = "🎉 النهارده عيد ميلادك! كل سنة وإنتي طيبة 💜";
+    $("boxes").style.display = "none"; return;
+  }
+  $("boxes").style.display = "";
+  if(t < now) t = new Date(now.getFullYear()+1, b.month-1, b.day);
+  const s = Math.floor((t - now)/1000);
+  $("cd").textContent = Math.floor(s/86400);
+  $("ch").textContent = Math.floor(s%86400/3600);
+  $("cm").textContent = Math.floor(s%3600/60);
+  $("cs").textContent = s%60;
+}
+tickCount(); setInterval(tickCount, 1000);
+
+// الأغنية: بتحاول تشتغل أول ما الصفحة تفتح. المتصفحات بتمنع الصوت قبل أي لمسة،
+// فلو اتمنعت بتشتغل مع أول لمسة أو ضغطة (كتابة الباسوورد أو زرار افتح).
+const song = $("song");
+let musicOn = true;
+function startSong(){ if(musicOn && song.paused) song.play().catch(()=>{}); }
+song.preload = "auto";
+startSong();
+["pointerdown","touchstart","keydown","click"].forEach(ev =>
+  document.addEventListener(ev, function once(){ startSong(); if(!song.paused) document.removeEventListener(ev, once); }, {passive:true}));
+
+$("hintText").textContent = "Hint: " + CONFIG.hint;
+$("herName").textContent = CONFIG.herName;
+$("sig").textContent = "— " + CONFIG.yourName;
+$("finalText").textContent = CONFIG.finalText;
+$("finalNote").textContent = CONFIG.finalNote;
+
+// قلوب طايرة
+function spawnHeart(){
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.textContent = ["♡","💜","🤍","💗"][Math.random()*4|0];
+  h.style.left = Math.random()*100 + "vw";
+  h.style.fontSize = 14 + Math.random()*20 + "px";
+  h.style.animationDuration = 6 + Math.random()*6 + "s";
+  $("hearts").appendChild(h);
+  setTimeout(() => h.remove(), 12500);
+}
+setInterval(() => { if($("hearts").childElementCount < 10) spawnHeart(); }, 1600);
+
+// تحميل الصور في الخلفية وإنتي لسه في شاشة الباسوورد
+window.addEventListener("load", () => setTimeout(() => CONFIG.photos.forEach(p => { const i = new Image(); i.decoding = "async"; i.src = p.src; }), 300));
+
+// فتح الجواب
+function tryOpen(){
+  if(isOk($("pw").value)){
+    startSong();
+    $("lock").style.display = "none";
+    $("main").style.display = "block";
+    window.scrollTo(0,0);
+    typeLetter();
+    buildGallery();
+    for(let i=0;i<8;i++) setTimeout(spawnHeart, i*200);
+  }else{
+    $("err").textContent = "لأ لأ، جرّبي تاني 😅";
+    $("lockCard").classList.remove("shake");
+    void $("lockCard").offsetWidth;
+    $("lockCard").classList.add("shake");
+  }
+}
+$("open").onclick = tryOpen;
+$("pw").addEventListener("keydown", e => e.key === "Enter" && tryOpen());
+
+// كتابة الرسالة حرف حرف
+function typeLetter(){
+  const t = CONFIG.letter; let i = 0;
+  (function step(){
+    $("text").textContent = t.slice(0, ++i);
+    if(i < t.length) setTimeout(step, 45);
+  })();
+}
+
+// الصور
+function buildGallery(){
+  const g = $("gallery");
+  CONFIG.photos.forEach(p => {
+    const d = document.createElement("div");
+    d.className = "polaroid";
+    d.innerHTML = '<div class="tape"></div>';
+    const img = new Image();
+    img.decoding = "async"; img.src = p.src; img.alt = "";
+    img.onerror = () => { const ph = document.createElement("div"); ph.className="ph"; ph.textContent="📷"; img.replaceWith(ph); };
+    d.appendChild(img);
+    if(p.caption){ const c=document.createElement("div"); c.className="caption"; c.textContent=p.caption; d.appendChild(c); }
+    if(CONFIG.showNumbers){ const n=document.createElement('div'); n.className='num'; n.textContent=+p.src.match(/photo(\d+)/)[1]; d.appendChild(n); }
+    g.appendChild(d);
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("show")), {threshold:.2});
+  document.querySelectorAll(".polaroid").forEach(el => io.observe(el));
+}
+
+$("mute").onclick = () => {
+  if(song.paused){ musicOn = true; song.play().catch(()=>{}); $("mute").classList.remove("off"); }
+  else { musicOn = false; song.pause(); $("mute").classList.add("off"); }
+};
+$("loveBtn").onclick = () => { for(let i=0;i<20;i++) setTimeout(spawnHeart, i*60); };
+</script>
+</body>
+</html>
